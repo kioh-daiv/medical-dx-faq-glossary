@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ・用語集 — 医療DX/LISクラウド化 横断リファレンス</title>
+<meta name="description" content="医療DXシリーズ（LISクラウド化）の論点を横断したFAQと用語集。法規制・データ保護・標準（FHIR/JLAC11）・移行・AI・受注体制の頻出疑問をQ&A化し、LIS/SaMD/ALCOA+/JP Core 等の用語を定義。社内説明・提案の持ち帰り資料。">
+<link rel="canonical" href="https://kioh-daiv.github.io/medical-dx-faq-glossary/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="X Harumi 医療DX シリーズ">
+<meta property="og:title" content="FAQ・用語集 — 医療DX/LISクラウド化 横断リファレンス">
+<meta property="og:description" content="医療DXシリーズの論点を横断したFAQと用語集。法規制・標準・移行・AI・受注の頻出疑問と用語定義。社内説明・提案の持ち帰り資料。">
+<meta property="og:url" content="https://kioh-daiv.github.io/medical-dx-faq-glossary/">
+<meta property="og:image" content="https://kioh-daiv.github.io/medical-dx-cloud-guides/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ・用語集 — 医療DX/LISクラウド化 横断リファレンス">
+<meta name="twitter:description" content="医療DXシリーズの論点を横断したFAQと用語集。社内説明・提案の持ち帰り資料。">
+<meta name="twitter:image" content="https://kioh-daiv.github.io/medical-dx-cloud-guides/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"クラウドに患者データを置くと、3省2ガイドラインの何を満たす必要がありますか？","acceptedAnswer":{"@type":"Answer","text":"厚労省の安全管理ガイドライン第6.0版（令和5年5月）と、経産省・総務省の事業者向けガイドライン第2.0版（令和7年3月）の両方です。電子保存の3原則（真正性・見読性・保存性）と、外部サービス利用時の安全管理・委託先管理が求められます。"}},
+{"@type":"Question","name":"「クラウド例外」があれば委託先の監督義務は無くなりますか？","acceptedAnswer":{"@type":"Answer","text":"無くなりません。第三者提供・委託への該当性を整理する論点であり、クラウド事業者を委託先として監督する義務は残ります。"}},
+{"@type":"Question","name":"検査結果は個人情報の中でどう扱われますか？","acceptedAnswer":{"@type":"Answer","text":"要配慮個人情報に該当します。取得には原則本人同意が必要で、第三者提供は制限されます。オプトアウト提供はできません。"}},
+{"@type":"Question","name":"FHIRはどのバージョンを使いますか？","acceptedAnswer":{"@type":"Answer","text":"HL7 FHIR R4（4.0.1）です。日本では JP Core 実装ガイド（v1.2.0-a、2025年）がR4をベースに国内向けプロファイルを定めています。"}},
+{"@type":"Question","name":"JLAC10とJLAC11はどちらを使うべきですか？","acceptedAnswer":{"@type":"Answer","text":"厚生労働省はJLAC11を推奨しています。JLAC10（HS014 臨床検査マスターで定着）と当面は併行運用ですが、データ統合・2次利用を見据えて新規はJLAC11を主に据えるのが筋です。"}},
+{"@type":"Question","name":"「3文書6情報」と「2文書5情報＋患者サマリー」は何が違いますか？","acceptedAnswer":{"@type":"Answer","text":"前者は電子カルテ情報共有サービスの政策上の打ち出し、後者はFHIR実装ガイドJP-CLINSでの実装パッケージです。健診結果報告書は健診FHIRで別建てとなり、患者サマリーが加わる整理です。"}},
+{"@type":"Question","name":"稼働中の検査システムを止めずにクラウドへ移行できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。評価→PoC→並行稼働→切替→旧環境廃止の段階移行と、AWS DMS等の継続レプリケーション（移行中も現用DBが稼働）を用い、新旧の結果を突合して信頼を積んでから短時間で切り替えます。"}},
+{"@type":"Question","name":"生成AIに患者データを入力してよいですか？","acceptedAnswer":{"@type":"Answer","text":"要注意です。要配慮個人情報の第三者提供・学習利用に当たりうるため、入力前の非識別化、学習に使わせない設定（法人/API＋契約）が前提です。消費者向けサービスに患者情報を貼るのは避けます。"}},
+{"@type":"Question","name":"AIを製品に組み込むと医療機器になりますか？","acceptedAnswer":{"@type":"Answer","text":"診断・治療の判断に用いる出力を持つ場合、プログラム医療機器（SaMD）に該当しうるため薬機法の対象になります。該当性はPMDAの該当性相談で確定させます。"}},
+{"@type":"Question","name":"AIの継続学習は薬事的にどう扱いますか？","acceptedAnswer":{"@type":"Answer","text":"変更計画確認制度（IDATEN）で、承認時に変更計画を示しておけば範囲内の改良を事後届出で対応できます。市販後の性能監視と性能低下時の自動停止が前提です。"}},
+{"@type":"Question","name":"案件受注に最低限必要な資格は何ですか？","acceptedAnswer":{"@type":"Answer","text":"ISMS（JIS Q 27001:2023＋追補1 :2025）、プライバシーマーク、ISMAP等が中心です。必須・実質必須・加点の必須度別に整理して計画的に取得します。"}},
+{"@type":"Question","name":"データインテグリティでは何を担保すればよいですか？","acceptedAnswer":{"@type":"Answer","text":"電子保存の3原則を国際原則ALCOA+の9属性に分解して担保します。中でも監査証跡（誰が・いつ・何を・なぜ変更したか、旧値→新値を無効化できない形で）が心臓部です。"}}
+]}
+</script>
+<style>
+:root{
+  --primary:#0e4d92; --primary-light:#2563eb; --accent:#475569; --accent2:#64748b;
+  --ref:#475569; --ref-bg:#f1f5f9; --ref-bd:#cbd5e1; --gold:#b08d57;
+  --bg:#f8fafc; --bg-card:#fff; --text:#1f2937; --text-soft:#6b7280; --border:#e5e7eb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Yu Gothic","Meiryo",-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+a{color:var(--primary-light)}
+code{background:#f1f5f9;border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:12.5px}
+
+header{background:linear-gradient(135deg,#0e4d92 0%,#334155 55%,#475569 100%);color:#fff;padding:50px 0 40px;text-align:center}
+header .tag{display:inline-block;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 14px;border-radius:20px;margin-bottom:16px}
+header .tag .l{opacity:.85;font-weight:500}
+header h1{font-size:25px;font-weight:700;margin-bottom:12px;line-height:1.45}
+header p{font-size:14px;opacity:.93;max-width:780px;margin:0 auto}
+
+section{margin:28px 0}
+h2{font-size:20px;color:var(--primary);font-weight:700;margin:30px 0 12px;padding-bottom:9px;border-bottom:2px solid var(--accent);display:flex;align-items:center;gap:10px}
+h2 .n{background:var(--accent);color:#fff;font-size:14px;width:28px;height:28px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+h3{font-size:15px;color:var(--accent);margin:20px 0 8px;font-weight:700}
+p{margin:9px 0}
+.lead{color:var(--text-soft);font-size:14px}
+
+.intro{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:26px 0 8px}
+.intro h2{margin-top:0;border:0;padding:0;font-size:16px}
+
+/* FAQ */
+.faq{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:10px 0}
+.faq details{border-top:1px solid var(--border)}
+.faq details:first-child{border-top:0}
+.faq summary{cursor:pointer;padding:13px 18px 13px 42px;font-weight:700;font-size:14px;color:var(--primary);position:relative;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:16px;top:13px;color:var(--gold);font-weight:800}
+.faq .a{padding:0 18px 15px 42px;font-size:13.5px;color:var(--text);position:relative}
+.faq .a::before{content:"A";position:absolute;left:16px;top:0;color:var(--accent);font-weight:800}
+.faq .a .src{display:block;margin-top:6px;font-size:12px;color:var(--text-soft)}
+
+/* 用語集 */
+.gloss{width:100%;border-collapse:collapse;font-size:13px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:10px 0}
+.gloss th{background:var(--accent);color:#fff;padding:9px 12px;text-align:left;font-size:12.5px}
+.gloss td{padding:9px 12px;border-top:1px solid var(--border);vertical-align:top}
+.gloss tr:nth-child(even) td{background:#fafbfc}
+.gloss .term{font-weight:700;color:var(--primary);white-space:nowrap}
+
+/* チェックシート */
+.chk{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:6px 8px 6px 0}
+.chk li{list-style:none;margin:0;padding:8px 14px 8px 40px;position:relative;border-bottom:1px solid #f1f5f9;font-size:13.5px}
+.chk li:last-child{border-bottom:0}
+.chk li::before{content:"☐";position:absolute;left:16px;top:7px;color:var(--accent);font-weight:700;font-size:15px}
+.chk li b{color:var(--primary)}
+.chk .grp{font-weight:700;color:var(--accent);padding:10px 14px 4px;font-size:12.5px;border-top:1px solid var(--border)}
+
+footer{margin:40px 0 60px}
+.refs{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-size:12.5px}
+.refs h3{margin-top:0;color:var(--accent)}
+.refs ul{margin-left:18px} .refs li{margin:4px 0}
+.disc{max-width:820px;margin:16px auto 8px;font-size:11.5px;color:var(--text-soft);text-align:left;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 18px}
+.sig{text-align:center;color:var(--text-soft);font-size:12.5px}
+.series-nav{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:13px;line-height:2.1}
+.series-nav b{color:var(--primary)} .series-nav a{margin:0 6px;color:var(--primary-light)}
+.print{font-size:12.5px;color:var(--text-soft);margin:10px 0}
+
+@media(max-width:720px){ header h1{font-size:19px} .gloss{font-size:12px} }
+@media print{
+  body{background:#fff;font-size:11.5px} header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .series-nav,.print{display:none}
+  .faq details[open] .a,.faq .a{display:block} .faq details{open:true}
+  .faq summary{padding-left:42px} section{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="tag">医療DX シリーズ <span class="l">／ FAQ・用語集（リファレンス）</span></div>
+    <h1>FAQ・用語集 — 医療DX/LISクラウド化 横断リファレンス</h1>
+    <p>シリーズ8ガイドの論点を横断した Q&amp;A と用語集、導入準備チェックシート。社内説明や提案の場で「1枚で渡せる」持ち帰り資料として使う。</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="series-nav">
+    <b>医療DX シリーズ：</b>
+    <a href="https://kioh-daiv.github.io/medical-dx-cloud-guides/">目次</a>
+    <a href="https://kioh-daiv.github.io/medical-dx-roadmap-overview/">① 工程表</a>
+    <a href="https://kioh-daiv.github.io/lis-cloud-compliance-guide/">② 法規制</a>
+    <a href="https://kioh-daiv.github.io/lis-procurement-qualifications/">③ 受注資格</a>
+    <a href="https://kioh-daiv.github.io/lis-web-secure-implementation/">④ セキュア実装</a>
+    <a href="https://kioh-daiv.github.io/lis-data-integrity-guide/">データインテグリティ</a>
+    <a href="https://kioh-daiv.github.io/medical-dx-ai-regulation/">AI 活用</a>
+    <a href="https://kioh-daiv.github.io/lis-cloud-migration-playbook/">移行</a>
+    <a href="https://kioh-daiv.github.io/lis-fhir-jlac-implementation/">FHIR/JLAC11</a>
+    <b style="margin-left:6px">★ FAQ・用語集（本編）</b>
+  </div>
+
+  <div class="intro">
+    <h2>この資料の使い方</h2>
+    <p>シリーズ各ガイドは深い。だが現場では「<b>1枚で渡せる物</b>」が要る。本編は (1) 頻出疑問を Q&amp;A 化した<b>FAQ</b>、(2) 略語・専門用語の<b>用語集</b>、(3) 各ガイドのチェックリストを集約した<b>導入準備チェックシート</b>の3部構成。各回答は元ガイドにリンクしているので、深掘りはそちらへ。</p>
+    <p class="print">💡 ブラウザの印刷（PDF保存）で配布資料になる。印刷時は FAQ が全て開いた状態で出力される。</p>
+  </div>
+
+  <!-- FAQ -->
+  <section>
+    <h2><span class="n">1</span>FAQ（よくある疑問）</h2>
+
+    <h3>法規制・データ保護</h3>
+    <div class="faq">
+      <details><summary>クラウドに患者データを置くと、3省2ガイドラインの何を満たす必要がある？</summary>
+        <div class="a">厚労省の安全管理ガイドライン第6.0版（令和5年5月）＋ 経産省・総務省の事業者向けガイドライン第2.0版（令和7年3月）の両方。電子保存の3原則（真正性・見読性・保存性）と、外部サービス利用時の安全管理・委託先管理が要る。<span class="src">→ ② 法規制対応と技術要件</span></div>
+      </details>
+      <details><summary>「クラウド例外」があれば委託先の監督義務は無くなる？</summary>
+        <div class="a">無くならない。第三者提供・委託への該当性を整理する論点で、クラウド事業者を委託先として監督する義務は残る。<span class="src">→ ② 法規制対応と技術要件</span></div>
+      </details>
+      <details><summary>検査結果は個人情報の中でどう扱う？</summary>
+        <div class="a">要配慮個人情報。取得に原則本人同意が必要で、第三者提供は制限。オプトアウト提供は不可。<span class="src">→ ② / AI 活用編</span></div>
+      </details>
+    </div>
+
+    <h3>標準・相互運用</h3>
+    <div class="faq">
+      <details><summary>FHIR はどのバージョンを使う？</summary>
+        <div class="a">HL7 FHIR R4（4.0.1）。日本は JP Core 実装ガイド（v1.2.0-a、2025年）が R4 をベースに国内プロファイルを定める。<span class="src">→ FHIR/JLAC11 実装編</span></div>
+      </details>
+      <details><summary>JLAC10 と JLAC11、どちらを使う？</summary>
+        <div class="a">厚労省は JLAC11 を推奨。JLAC10（HS014 臨床検査マスターで定着）と当面は併行運用だが、データ統合・2次利用を見据え新規は JLAC11 を主に。<span class="src">→ FHIR/JLAC11 実装編</span></div>
+      </details>
+      <details><summary>「3文書6情報」と「2文書5情報＋患者サマリー」は何が違う？</summary>
+        <div class="a">前者は電子カルテ情報共有サービスの政策上の打ち出し、後者は FHIR 実装ガイド JP-CLINS の実装パッケージ。健診結果報告書は健診 FHIR で別建て、患者サマリーが加わる整理。<span class="src">→ FHIR/JLAC11 実装編</span></div>
+      </details>
+    </div>
+
+    <h3>移行・運用</h3>
+    <div class="faq">
+      <details><summary>稼働中の検査システムを止めずにクラウドへ移せる？</summary>
+        <div class="a">移せる。評価→PoC→並行稼働→切替→旧環境廃止の段階移行と、AWS DMS 等の継続レプリケーション（移行中も現用 DB 稼働）で、新旧の結果を突合して信頼を積んでから短時間で切替。<span class="src">→ 移行プレイブック</span></div>
+      </details>
+      <details><summary>切替に失敗したら戻せる？</summary>
+        <div class="a">戻せる設計にする。事前に数値で決めたロールバック基準（結果が出ない／値が疑わしい／連携が落ちる）で即旧環境へ。旧環境は廃止前まで Retain で待機。<span class="src">→ 移行プレイブック</span></div>
+      </details>
+    </div>
+
+    <h3>AI</h3>
+    <div class="faq">
+      <details><summary>生成AIに患者データを入力していい？</summary>
+        <div class="a">要注意。要配慮個人情報の第三者提供・学習利用に当たりうる。入力前の非識別化、学習させない設定（法人/API＋契約）が前提。消費者向けサービスに患者情報を貼らない。<span class="src">→ AI 活用編</span></div>
+      </details>
+      <details><summary>AI を製品に組み込むと医療機器になる？</summary>
+        <div class="a">診断・治療の判断に用いる出力を持つなら、プログラム医療機器（SaMD）該当の可能性。薬機法の対象。該当性は PMDA の該当性相談で確定。<span class="src">→ AI 活用編</span></div>
+      </details>
+      <details><summary>AI の継続学習は薬事的にどうする？</summary>
+        <div class="a">変更計画確認制度（IDATEN）。承認時に変更計画を示せば範囲内改良を事後届出で対応。市販後の性能監視＋性能低下時の自動停止が前提。<span class="src">→ AI 活用編</span></div>
+      </details>
+    </div>
+
+    <h3>受注・体制・データインテグリティ</h3>
+    <div class="faq">
+      <details><summary>案件受注に最低限必要な資格は？</summary>
+        <div class="a">ISMS（JIS Q 27001:2023 ＋ 追補1 :2025）、プライバシーマーク、ISMAP 等が中心。必須・実質必須・加点の必須度別に整理して計画取得。<span class="src">→ ③ 受注資格</span></div>
+      </details>
+      <details><summary>データインテグリティでは何を担保する？</summary>
+        <div class="a">電子保存の3原則を国際原則 ALCOA+ の9属性に分解して担保。中でも監査証跡（誰が・いつ・何を・なぜ変更したか、旧値→新値を無効化できない形で）が心臓部。<span class="src">→ データインテグリティ編</span></div>
+      </details>
+      <details><summary>クラウド化のコストはいくら？</summary>
+        <div class="a">コスト構造（コンピュート/ストレージ階層/転送/マネージド/運用人件費）の分解とオンプレ更改との TCO 比較で考える。金額は前提依存のため「レンジと考え方」で。<span class="src">→ TCO 採算試算編（準備中）</span></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 用語集 -->
+  <section>
+    <h2><span class="n">2</span>用語集</h2>
+    <table class="gloss">
+      <thead><tr><th style="width:170px">用語</th><th>意味</th></tr></thead>
+      <tbody>
+        <tr><td class="term">LIS</td><td>臨床検査部門システム（Laboratory Information System）。検査・細菌・病理の部門システム。本シリーズの主対象</td></tr>
+        <tr><td class="term">3省2ガイドライン</td><td>厚労省「医療情報システムの安全管理ガイドライン 第6.0版（令和5年5月）」＋ 経産省・総務省「事業者向けガイドライン 第2.0版（令和7年3月）」の総称</td></tr>
+        <tr><td class="term">電子保存の3原則</td><td>真正性（書換え・消去・混同の防止＋責任所在）・見読性（直ちに見読・出力可）・保存性（保存期間中の復元）。電子記録の品質軸</td></tr>
+        <tr><td class="term">ALCOA+</td><td>データインテグリティの国際原則。Attributable/Legible/Contemporaneous/Original/Accurate ＋ Complete/Consistent/Enduring/Available の9属性。FDA 由来、PIC/S PI 041 で体系化</td></tr>
+        <tr><td class="term">ER/ES指針</td><td>厚労省「医薬品等の申請等における電磁的記録及び電子署名の利用について」（平成17年）。電磁的記録を3原則で整理。米 21 CFR Part 11 の日本版</td></tr>
+        <tr><td class="term">21 CFR Part 11</td><td>米 FDA の電子記録・電子署名規則（1997年）。監査証跡・電子署名の具体要件を規定</td></tr>
+        <tr><td class="term">監査証跡</td><td>いつ・誰が・何を・なぜ変更したか（旧値→新値）を、対象記録と同じ寿命で・無効化できない形で残す記録。DI の心臓部</td></tr>
+        <tr><td class="term">WORM</td><td>Write Once Read Many。一度書いたら変更不可の保存（例：S3 Object Lock）。原本性・改ざん防止に使う</td></tr>
+        <tr><td class="term">要配慮個人情報</td><td>個人情報保護法上、特に配慮を要する情報。病歴・検査結果等の医療情報が該当。取得に原則同意、第三者提供制限</td></tr>
+        <tr><td class="term">次世代医療基盤法</td><td>医療データの研究開発利用の枠組み。改正法は2024年4月施行で仮名加工医療情報を創設</td></tr>
+        <tr><td class="term">仮名加工医療情報</td><td>他情報と照合しない限り個人を特定できないよう加工した医療情報。匿名加工より緩く、認定事業者経由で利活用可</td></tr>
+        <tr><td class="term">SaMD</td><td>Software as a Medical Device。医療目的のソフト＝プログラム医療機器。薬機法でクラス分類・承認/認証</td></tr>
+        <tr><td class="term">IDATEN</td><td>変更計画確認制度。承認時に変更計画を示せば範囲内改良を事後届出で可。AI 継続学習の薬事ルート</td></tr>
+        <tr><td class="term">PCCP / GMLP</td><td>米 FDA の AI/ML 医療機器の枠組み。PCCP＝事前変更管理計画、GMLP＝Good Machine Learning Practice</td></tr>
+        <tr><td class="term">EU AI Act</td><td>EU の AI 規則（Regulation (EU) 2024/1689、2024年8月発効）。医療機器組込み AI は高リスク。適用時期は変動中</td></tr>
+        <tr><td class="term">AI事業者ガイドライン</td><td>総務省・経産省。第1.1版（令和7年3月）。AI の開発者・提供者・利用者の指針（事実上の標準）</td></tr>
+        <tr><td class="term">HL7 FHIR</td><td>医療情報交換の国際標準（R4=4.0.1）。REST API＋JSON。日本の医療DXの相互運用基盤</td></tr>
+        <tr><td class="term">JP Core</td><td>FHIR を日本の臨床に合わせた実装ガイド（v1.2.0-a、2025年、JAMI）。プロファイル集</td></tr>
+        <tr><td class="term">JP-CLINS</td><td>電子カルテ情報共有サービス向け FHIR 実装ガイド（v1.11.0）。2文書5情報＋患者サマリー</td></tr>
+        <tr><td class="term">JLAC10 / JLAC11</td><td>臨床検査項目分類コード。JLAC10 は HS014 臨床検査マスターで定着、JLAC11 は厚労省推奨（データ統合・2次利用向け、併行運用）</td></tr>
+        <tr><td class="term">UCUM</td><td>検査値の単位を機械可読に表す国際標準（mg/dL 等）。FHIR の Quantity で使用</td></tr>
+        <tr><td class="term">DiagnosticReport / Observation / Specimen</td><td>検査を表す FHIR の3リソース。報告全体／個々の結果項目／検体</td></tr>
+        <tr><td class="term">電子カルテ情報共有サービス</td><td>国の医療機関間情報共有の仕組み（2025年度稼働）。HL7 FHIR で共有。検査情報も対象</td></tr>
+        <tr><td class="term">ISMS / ISMAP</td><td>ISMS＝情報セキュリティ管理（JIS Q 27001:2023＋追補1 :2025）。ISMAP＝政府情報システムのクラウドサービス登録制度</td></tr>
+        <tr><td class="term">OWASP ASVS</td><td>Web アプリのセキュリティ検証標準（5.0、2025年）。L2 を「安心ライン」に。④で実装</td></tr>
+        <tr><td class="term">AWS 7R</td><td>クラウド移行の7戦略：Rehost / Replatform / Refactor / Repurchase / Retire / Retain / Relocate</td></tr>
+        <tr><td class="term">MGN / DMS / DataSync</td><td>AWS 移行サービス。MGN＝サーバ移送、DMS＝DB移行（現用稼働のまま）、DataSync＝大容量ファイル転送</td></tr>
+        <tr><td class="term">並行稼働 / カットオーバー</td><td>並行稼働＝新旧を同時稼働し結果突合で信頼を積む工程。カットオーバー＝本番を新環境へ切り替える瞬間</td></tr>
+        <tr><td class="term">検体検査の精度の確保</td><td>改正医療法（2018年施行）による検査の品質・精度管理の基準。ISO 15189 と接続</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- チェックシート -->
+  <section>
+    <h2><span class="n">3</span>導入準備チェックシート</h2>
+    <p class="lead">各ガイドのチェックリストを集約。提案・社内検討の前さばきに。印刷して使う。</p>
+    <ul class="chk">
+      <li class="grp">法規制・体制（②③）</li>
+      <li>3省2GL（厚労省6.0＋事業者向け2.0）の要件を根拠条項まで把握した</li>
+      <li>要配慮個人情報の取得・委託・第三者提供の整理ができている</li>
+      <li>ISMS（27001:2023＋追補1）/ Pマーク / ISMAP の取得計画がある</li>
+      <li class="grp">データインテグリティ（DI編）</li>
+      <li>個人別認証（共有アカウント禁止）と電子署名がある</li>
+      <li>監査証跡を無効化できない形で網羅取得している</li>
+      <li>原本性・改ざん検知（WORM／ハッシュ）と長期保存設計がある</li>
+      <li class="grp">標準・相互運用（FHIR/JLAC11編）</li>
+      <li>検査を FHIR（JP Core）の DiagnosticReport/Observation/Specimen で設計した</li>
+      <li>ローカルコード→JLAC11、HL7v2→FHIR のマッピング表がある</li>
+      <li>JP Core/JP-CLINS プロファイルでバリデーションしている</li>
+      <li class="grp">移行（移行プレイブック）</li>
+      <li>5フェーズ（評価→PoC→並行稼働→切替→廃止）の計画がある</li>
+      <li>切替 GO 判定基準とロールバック基準を数値で事前確定した</li>
+      <li>移行リハーサルで全件突合・所要時間・失敗パターンを実測した</li>
+      <li class="grp">AI（AI活用編）</li>
+      <li>「使う（生成AI）」と「作る（SaMD）」を切り分けた</li>
+      <li>生成AI利用で非識別化＋非学習設定＋人間検証を担保した</li>
+      <li>SaMD 該当なら PMDA 相談・IDATEN（継続学習）の計画がある</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="refs">
+      <h3>出典・元ガイド</h3>
+      <ul>
+        <li>本 FAQ・用語集の各項目は、医療DXシリーズの各ガイドの記述に基づく。一次資料の出典は各ガイド末尾を参照：</li>
+        <li><a href="https://kioh-daiv.github.io/medical-dx-cloud-guides/" target="_blank" rel="noopener">シリーズ目次</a> ／ <a href="https://kioh-daiv.github.io/lis-cloud-compliance-guide/" target="_blank" rel="noopener">② 法規制対応と技術要件</a> ／ <a href="https://kioh-daiv.github.io/lis-procurement-qualifications/" target="_blank" rel="noopener">③ 受注資格</a> ／ <a href="https://kioh-daiv.github.io/lis-web-secure-implementation/" target="_blank" rel="noopener">④ セキュア実装</a></li>
+        <li><a href="https://kioh-daiv.github.io/lis-data-integrity-guide/" target="_blank" rel="noopener">データインテグリティ編</a> ／ <a href="https://kioh-daiv.github.io/medical-dx-ai-regulation/" target="_blank" rel="noopener">AI 活用編</a> ／ <a href="https://kioh-daiv.github.io/lis-cloud-migration-playbook/" target="_blank" rel="noopener">移行プレイブック</a> ／ <a href="https://kioh-daiv.github.io/lis-fhir-jlac-implementation/" target="_blank" rel="noopener">FHIR/JLAC11 実装編</a></li>
+      </ul>
+    </div>
+    <div class="disc">本資料は 2026 年5月時点の各ガイドに基づく横断整理であり、特定の組織・案件における適合性や十分性を保証するものではない。法規制・ガイドライン・規格・版番は改定される。実際の適用にあたっては各ガイド本体と一次資料、所管官庁・専門家の確認を前提とすること。</div>
+    <div class="sig">作成：X Harumi ／ 医療DX シリーズ・FAQ・用語集 ／ 最終更新：2026年5月</div>
+  </footer>
+
+</div>
+
+<div style="max-width:1000px;margin:8px auto 40px;padding:0 20px;font-family:'Hiragino Sans','Yu Gothic','Meiryo',sans-serif">
+  <div style="background:#0e4d92;color:#fff;border-radius:12px;padding:20px 24px">
+    <div style="font-size:11.5px;letter-spacing:.16em;color:#c9d6e8;font-weight:700;margin-bottom:7px">ABOUT</div>
+    <p style="margin:0;font-size:13.5px;line-height:1.85">本シリーズは、医療情報システムの開発・クラウド化を手がける <b style="color:#c9a96e">X Harumi</b> が、公的な一次資料を根拠条項まで遡って再整理したものです。AI 活用支援・業務効率化・DX 推進・システム開発を提供しています。</p>
+  </div>
+  <div style="text-align:center;color:#94a3b4;font-size:11px;margin-top:10px">最終更新：2026-05-25 ／ 次回レビュー目安：2026-08-31 ／ © X Harumi</div>
+</div>
+
+</body>
+</html>
